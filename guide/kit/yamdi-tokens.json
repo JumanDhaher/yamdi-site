@@ -1,0 +1,70 @@
+{
+  "color": {
+    "paper": "#F4F2EE",
+    "card": "#FFFFFF",
+    "ink": "#111111",
+    "muted": "#62605B",
+    "line": "#E3E0DA",
+    "ok": "#0E7452",
+    "warn": "#B54708",
+    "crit": "#B42318"
+  },
+  "color_dark": {
+    "paper": "#111111",
+    "card": "#1C1B19",
+    "ink": "#F4F2EE",
+    "muted": "#A19D95",
+    "line": "#2C2B28",
+    "ok": "#4CC38A",
+    "warn": "#F0A35E",
+    "crit": "#FF7A6B"
+  },
+  "font": {
+    "family": "Thmanyah Sans",
+    "heading": 500,
+    "body": 400,
+    "logo": "Thmanyah Serif Display Black"
+  },
+  "type": {
+    "display": {
+      "size": 64,
+      "line": 1,
+      "tracking": "-3%"
+    },
+    "heading": {
+      "size": 40,
+      "line": 1.1,
+      "tracking": "-3%"
+    },
+    "subheading": {
+      "size": 24,
+      "line": 1.25,
+      "tracking": "0%"
+    },
+    "body": {
+      "size": 16,
+      "line": 1.4,
+      "tracking": "0%"
+    },
+    "caption": {
+      "size": 12,
+      "line": 1.4,
+      "tracking": "1%"
+    }
+  },
+  "radius": {
+    "button": 14,
+    "card": 18,
+    "sheet": 24
+  },
+  "size": {
+    "button": 52,
+    "button_small": 44,
+    "min_touch": 44
+  },
+  "motion_ms": {
+    "small": 150,
+    "transition": 300,
+    "seal": 500
+  }
+}

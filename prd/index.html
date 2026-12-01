@@ -1,0 +1,571 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>يمدي · وثيقة المتطلبات</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: a document with a sticky contents rail on the right; one column on phones */
+:root{
+  --paper:#F4F2EE; --card:#FFFFFF; --ink:#111111; --mut:#62605B; --line:#E3E0DA; --soft:#EEECE8;
+  --ok:#0E7452; --ok-s:#E3F5EC; --warn:#B54708; --warn-s:#FEF0E1; --crit:#B42318; --crit-s:#FEE8E6;
+  --f-body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#111111;--card:#1C1B19;--ink:#F4F2EE;--mut:#A19D95;--line:#2C2B28;--soft:#262522;--ok:#4CC38A;--ok-s:#13291F;--warn:#F0A35E;--warn-s:#2E2015;--crit:#FF7A6B;--crit-s:#331A17;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#111111;--card:#1C1B19;--ink:#F4F2EE;--mut:#A19D95;--line:#2C2B28;--soft:#262522;--ok:#4CC38A;--ok-s:#13291F;--warn:#F0A35E;--warn-s:#2E2015;--crit:#FF7A6B;--crit-s:#331A17;color-scheme:dark}
+html{direction:rtl}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-block:40px 80px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px}
+nav.toc b{font-size:13px;color:var(--mut);font-weight:500;margin-bottom:8px}
+nav.toc a{color:var(--mut);text-decoration:none;padding:5px 10px;border-radius:8px;display:flex;gap:10px}
+nav.toc a span{font-family:var(--f-mono);font-size:12px;opacity:.7;padding-top:2px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--soft);color:var(--ink);outline:none}
+main{min-width:0;display:flex;flex-direction:column;gap:56px}
+header.top{display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line);padding-bottom:32px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--mut)}
+.meta b{color:var(--ink);font-weight:500}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
+.lead{font-size:20px;line-height:1.6;margin:0;max-width:40em}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{all:unset;cursor:pointer;height:44px;padding:0 18px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;background:var(--ink);color:var(--paper)}
+.btn.gh{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:24px}
+h2{font-size:28px;margin:0;line-height:1.3;display:flex;gap:14px;align-items:baseline}
+h2 span{font-family:var(--f-mono);font-size:14px;color:var(--mut);font-weight:400}
+h3{font-size:18px;margin:8px 0 0}
+p{margin:0;max-width:44em}
+ul,ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px;max-width:44em}
+.card{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:inset 0 0 0 1px var(--line)}
+.state{font-size:20px;line-height:1.6;font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card b{display:block;margin-bottom:4px}
+.card small{color:var(--mut);font-size:14px;display:block}
+.tw{overflow-x:auto;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:640px}
+th,td{text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut);font-size:13px;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td code,p code,li code{font-family:var(--f-mono);font-size:13px;background:var(--soft);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:7px;white-space:nowrap}
+.tag.must{background:var(--ink);color:var(--paper)}.tag.ok{background:var(--ok-s);color:var(--ok)}.tag.warn{background:var(--warn-s);color:var(--warn)}.tag.crit{background:var(--crit-s);color:var(--crit)}.tag.mut{background:var(--soft);color:var(--ink)}
+.rule{border-inline-start:3px solid var(--ink);padding:4px 16px;font-weight:500}
+pre{margin:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:16px 18px;overflow-x:auto;font-family:var(--f-mono);font-size:13px;line-height:1.7;direction:ltr;text-align:left;white-space:pre}
+.prompt{white-space:pre-wrap;direction:rtl;text-align:right;font-family:var(--f-body);font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.flow li{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px}
+.flow li span{font-family:var(--f-mono);font-size:12px;color:var(--mut);margin-inline-end:6px}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px}nav.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}nav.toc b{width:100%}nav.toc a{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.grid2{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.lead,.state{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="المحتوى">
+  <b>المحتوى</b>
+  <a href="#overview"><span>01</span>نظرة عامة</a>
+  <a href="#problem"><span>02</span>المشكلة</a>
+  <a href="#users"><span>03</span>المستخدم</a>
+  <a href="#goals"><span>04</span>الأهداف والقياس</a>
+  <a href="#scope"><span>05</span>نطاق النسخة الأولى</a>
+  <a href="#screens"><span>06</span>الشاشات بالترتيب</a>
+  <a href="#engine"><span>07</span>قواعد الفحص</a>
+  <a href="#agent"><span>08</span>اسأل يمدي</a>
+  <a href="#data"><span>09</span>البيانات والبنية</a>
+  <a href="#look"><span>10</span>الشكل والإحساس</a>
+  <a href="#edge"><span>11</span>الحالات الخاصة</a>
+  <a href="#measure"><span>12</span>القياس</a>
+  <a href="#a11y"><span>13</span>سهولة الوصول</a>
+  <a href="#tests"><span>14</span>خطة الاختبار</a>
+  <a href="#accept"><span>15</span>معايير القبول</a>
+  <a href="#out"><span>16</span>خارج النطاق</a>
+  <a href="#risks"><span>17</span>المخاطر والافتراضات</a>
+  <a href="#plan"><span>18</span>خطة التنفيذ</a>
+  <a href="#open"><span>19</span>أسئلة مفتوحة</a>
+  <a href="#build"><span>20</span>طريقة البناء</a>
+</nav>
+
+<main id="prd">
+<header class="top">
+  <div class="meta"><span>وثيقة متطلبات المنتج · <b>النسخة 2.4</b></span><span>هاكاثون نمكّن 2026</span><span>المنصة: <b>Flutter</b> · iOS وAndroid والويب</span><span>آخر تحديث: <b>1 ديسمبر 2026</b></span></div>
+  <h1>يمدي · وثيقة المتطلبات</h1>
+  <p class="lead">يمدي يفحص خطة رحلتك قبل ما تدفع، لمدينة وحدة أو أكثر: تلحق مواعيدك؟ تكفيك ميزانيتك؟ ووش تحجز الحين؟</p>
+  <div class="acts"><button type="button" class="btn" id="copy">انسخ الوثيقة كنص</button><a class="btn gh" href="../guide/" target="_blank" rel="noopener">دليل الهوية والبروتوتايب</a></div>
+</header>
+
+<section id="overview"><h2><span>01</span>نظرة عامة</h2>
+  <p class="state">يمدي تطبيق جوال يجمع خطة الرحلة في مكان واحد: المدن والليالي والتنقل والفنادق والفعاليات. بعدها يفحصها: الوقت بين كل موعد واللي بعده، والمجموع مقابل الميزانية. كل مشكلة تطلع بسببها بالأرقام وحل تطبقه بضغطة، ولما تمشي الرحلة يطلع ختم «يمديك · رحلة معتمدة» وخطة الحجز.</p>
+  <div class="card"><b>الوعد</b>يمديك؟ تأكد إن رحلتك تمشي قبل ما تدفع.</div>
+  <p class="rule">القاعدة: ما نضيف أي شاشة أو ميزة مو موجودة في شاشات النسخة الأولى الـ23 (من 00 لين 22).</p>
+</section>
+
+<section id="problem"><h2><span>02</span>المشكلة</h2>
+  <p>المسافر يحجز الطيران والقطار والفندق كل واحد من مكان. كل حجز لحاله يبان تمام، بس ما فيه شي يجمعها ويقول له: هل الوقت بين مواعيده يكفي؟ وهل المجموع داخل ميزانيته؟ فيكتشف الغلط متأخر، بعد ما دفع.</p>
+  <div class="grid3">
+    <div class="card"><b>الوقت ما يكفي</b><small>يوصل المطار 10:00 وقطاره 12:30. بين الجوازات والطريق للمحطة ينقصه 30 دقيقة.</small></div>
+    <div class="card"><b>الميزانية تزيد</b><small>كل سعر لحاله معقول، بس المجموع 16,200 وميزانيته 15,000.</small></div>
+    <div class="card"><b>ما يدري وش يحجز أول</b><small>تذاكر القطار ما تفتح إلا قبل السفر بأيام. لو حجز الباقي بدري وتغيّرت الخطة، يخسر.</small></div>
+  </div>
+</section>
+
+<section id="users"><h2><span>03</span>المستخدم</h2>
+  <p><b>المستخدم الأساسي:</b> المسافر اللي يسافر لحاله ويخطط رحلته بنفسه، لأي دولة، لمدينة وحدة أو أكثر. يعرف يحجز أونلاين، ويحجز من أكثر من مكان.</p>
+  <h3>وش يبي يسوي</h3>
+  <ol>
+    <li>لما أرسم خطتي، أبي أعرف هل تمشي قبل ما أدفع.</li>
+    <li>لما تطلع مشكلة، أبي أفهم سببها بالأرقام، وأحلها بضغطة.</li>
+    <li>لما أقرر أحجز، أبي أعرف وش أحجز الحين ووش أنتظر، ومتى يفتح حجزه.</li>
+  </ol>
+  <h3>رحلة العرض</h3>
+  <p>رحلة للصين: 5 مدن (شنغهاي، قوانزو، قويلين، تشانغجياجيه، شنزن)، من 10 لين 21 ديسمبر، 11 ليلة، والميزانية 15,000. فيها مشكلتين حرجة (جسر الزجاج والميزانية) وتنبيه واحد (يوم طويل). الصين مثال، والبيانات فيها مدن من دول ثانية. تاريخ اليوم في نسخة العرض ثابت على 25 نوفمبر 2026 من إعدادات البناء، عشان خطة الحجز تطلع نفس الشاشات. في النسخة العادية يكون تاريخ الجهاز.</p>
+</section>
+
+<section id="goals"><h2><span>04</span>الأهداف والقياس</h2>
+  <div class="tw"><table>
+    <thead><tr><th>الهدف</th><th>المقياس</th><th>المستهدف</th></tr></thead>
+    <tbody>
+      <tr><td>يوصل لأول فحص بسرعة</td><td>الوقت من «ابدأ رحلتك» لين أول نتيجة فحص</td><td class="num">أقل من 3 دقايق</td></tr>
+      <tr><td>الحل سهل</td><td>نسبة المشاكل اللي تنحل بزر «طبّق الحل» أو الاقتراحات</td><td class="num">70% أو أكثر</td></tr>
+      <tr><td>يوصل لـ«يمديك»</td><td>نسبة الرحلات المفحوصة اللي توصل للختم</td><td class="num">60% أو أكثر</td></tr>
+      <tr><td>يثق بالنتيجة</td><td>كل مشكلة تبين المتاح والمطلوب والنقص</td><td class="num">100% من المشاكل</td></tr>
+      <tr><td>يرجع للخطة</td><td>نسبة اللي يفتحون «خطة الحجز» بعد الختم</td><td class="num">50% أو أكثر</td></tr>
+    </tbody></table></div>
+  <p>هدف العرض: الحكام يشوفون الرحلة كاملة في أقل من دقيقتين، من شاشة البداية لين «يمديك» وخطة الحجز.</p>
+</section>
+
+<section id="scope"><h2><span>05</span>نطاق النسخة الأولى</h2>
+  <ol class="flow"><li><span>01</span>رحلة جديدة</li><li><span>02</span>المدن</li><li><span>03</span>التنقل</li><li><span>04</span>خطة الرحلة</li><li><span>05</span>الفحص</li><li><span>06</span>حل المشاكل</li><li><span>07</span>يمديك</li><li><span>08</span>خطة الحجز</li></ol>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>الميزة</th><th>الوصف</th><th>الأولوية</th></tr></thead>
+    <tbody>
+      <tr><td class="num">01</td><td>بداية الرحلة</td><td>تاريخ البداية والميزانية الكلية بالريال.</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">02</td><td>المدن والليالي</td><td>بحث عن مدينة أو اختيار من «الأكثر زيارة»، ترتيب بالسحب، وعدد الليالي بـ − و +. التواريخ تنحسب لحالها.</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">03</td><td>التنقل</td><td>بين كل مدينتين نقترح الأنسب (قطار، طيران، باص) مع المدة والسعر التقديري، ويقدر يغيّر.</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">04</td><td>خطة الرحلة</td><td>الخطة مقسمة على المدن والتنقلات. يضيف فندق أو فعالية من المقترحات أو يكتبها بنفسه، ويعدّل أي عنصر. كل سعر «تقديري» أو «محجوز».</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">05</td><td>فحص الوقت</td><td>يحسب الوقت بين كل موعد واللي بعده، ويقول تلحق أو ينقصك كم دقيقة.</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">06</td><td>فحص الميزانية</td><td>يجمع كل التكاليف ويقارنها بالميزانية، ويوزعها على السكن والفعاليات والتنقل.</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">07</td><td>المشاكل والحلول</td><td>كل مشكلة بوسم «حرجة» أو «انتبه»، وحسبتها بالأرقام، وحل مقترح بضغطة، مع «تراجع».</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">08</td><td>اقتراحات التوفير</td><td>لو الميزانية زايدة: بدائل أرخص يختار منها ويشوف المجموع الجديد.</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">09</td><td>معلومة ناقصة</td><td>لو ناقص وقت أو سعر، ينبهه ويفحص الباقي عادي.</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">10</td><td>يمديك</td><td>لما يمشي الوقت والميزانية، يطلع الختم المعتمد.</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">11</td><td>خطة الحجز</td><td>«احجز الحين» و«انتظر» مع تاريخ فتح الحجز وآخر موعد للإلغاء المجاني. الضغط على أي حجز يفتح «تعديل عنصر» ويحطه «محجوز» بالسعر الفعلي، ويعيد الفحص.</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">12</td><td>عربي وإنجليزي</td><td>اللغة حسب الجوال، ويغيّرها من زر الإعدادات في الترحيب أو الخطة. العربي من اليمين لليسار.</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">13</td><td>الفاتح والداكن</td><td>تلقائي حسب الجهاز، ويقدر يختار فاتح أو داكن من نفس نافذة الإعدادات. بألوان الوضعين من الدليل.</td><td><span class="tag must">لازم</span></td></tr>
+      <tr><td class="num">14</td><td>اسأل يمدي</td><td>مساعد داخل التطبيق: يشرح نتيجة الفحص، ويحل المشاكل، ويضيف حجز من رسالة التأكيد. يستخدم أدوات المحرك بس، وما يغيّر شي قبل موافقة المسافر.</td><td><span class="tag must">لازم</span></td></tr>
+    </tbody></table></div>
+  <p>رحلة وحدة في النسخة الأولى، والبيانات مصممة لأكثر من رحلة (كل شي مربوط بـ <code>trip_id</code>).</p>
+</section>
+
+<section id="screens"><h2><span>06</span>الشاشات بالترتيب</h2>
+  <p>23 شاشة، نفس ترتيب دليل الهوية والبروتوتايب. زر رئيسي واحد بكل شاشة.</p>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>الشاشة</th><th>وش فيها</th><th>الإجراء الرئيسي ← وين يوديك</th></tr></thead>
+    <tbody>
+      <tr><td class="num">00</td><td>شاشة البداية</td><td>الشعار بحركته: المسار المنقّط يرتسم من ياء البداية للنقطة المفتوحة، وبعدها تمتلي النقطة. الضغط يتخطى الحركة</td><td>تلقائي ← 01</td></tr>
+      <tr><td class="num">01</td><td>الترحيب</td><td>الشعار وزر الإعدادات، «يمديك؟»، بطاقة بثلاث نقاط: الوقت، الميزانية، الحجز</td><td>«ابدأ رحلتك» ← 02 · الإعدادات ← 19</td></tr>
+      <tr><td class="num">02</td><td>رحلة جديدة</td><td>تاريخ البداية، الميزانية الكلية. الخطوة 1 من 3</td><td>«أضف مدنك» ← 03</td></tr>
+      <tr><td class="num">03</td><td>بدون مدن</td><td>بحث، حالة فاضية، «الأكثر زيارة». الزر معطّل</td><td>بحث ← 04 · مدينة مقترحة ← 05</td></tr>
+      <tr><td class="num">04</td><td>البحث عن مدينة</td><td>نتائج البحث مع الدولة وزر +</td><td>اختيار مدينة ← 05</td></tr>
+      <tr><td class="num">05</td><td>المدن</td><td>المدن مرقمة، ليالي بـ − و +، سحب للترتيب، المجموع والتواريخ. عند ليلة وحدة يصير − سلة تحذف المدينة، مع «تراجع». الخطوة 2 من 3</td><td>«اختر التنقل» ← 06</td></tr>
+      <tr><td class="num">06</td><td>التنقل</td><td>لكل مدينتين خيارات بالمدة والسعر، والأنسب مختار. الخطوة 3 من 3</td><td>«خلصت، وريني خطتي» ← 07</td></tr>
+      <tr><td class="num">07</td><td>خطة الرحلة</td><td>المدن والتنقلات، «أضف فندق أو فعالية»، زر اللغة</td><td>«افحص رحلتي» ← 11 أو 12</td></tr>
+      <tr><td class="num">08</td><td>إضافة فندق أو فعالية</td><td>نافذة من تحت: فعالية / فندق، مقترحات بالسعر</td><td>اختيار ← 07 · «ما لقيتها؟ اكتبها بنفسك» ← 09</td></tr>
+      <tr><td class="num">09</td><td>فعالية جديدة</td><td>الاسم، اليوم، من وإلى، السعر</td><td>«أضف للخطة» ← 07</td></tr>
+      <tr><td class="num">10</td><td>تعديل عنصر</td><td>الوسيلة، تقديري / محجوز، المغادرة والوصول، السعر، إلغاء مجاني، «حذف من الخطة»</td><td>«حفظ» ← الشاشة اللي قبلها، ويعيد الفحص</td></tr>
+      <tr><td class="num">11</td><td>معلومة ناقصة</td><td>تنبيه بالعنصر الناقص، والباقي ينفحص</td><td>«افحص رحلتي» ← 12</td></tr>
+      <tr><td class="num">12</td><td>أثناء الفحص</td><td>خطوات الفحص تتعلّم وحدة وحدة</td><td>تلقائي ← 13 أو 17</td></tr>
+      <tr><td class="num">13</td><td>نتيجة الفحص</td><td>الوقت والميزانية، وقائمة المشاكل بالوسوم</td><td>«حل المشكلة الأولى» ← 14 · مشكلة الميزانية ← 16</td></tr>
+      <tr><td class="num">14</td><td>مشكلة الوقت</td><td>الحسبة: الوصول والموعد، المطلوب والمتاح، والحل المقترح</td><td>«طبّق الحل» ← 15</td></tr>
+      <tr><td class="num">15</td><td>بعد تطبيق الحل</td><td>نتيجة محدثة، تنبيه «غيّرنا القطار» مع «تراجع»</td><td>«حل مشكلة الميزانية» ← 16</td></tr>
+      <tr><td class="num">16</td><td>مشكلة الميزانية</td><td>توزيع المصاريف، اقتراحات توفير، المجموع الجديد</td><td>«طبّق الاقتراحات» ← 17</td></tr>
+      <tr><td class="num">17</td><td>يمديك</td><td>الختم المعتمد، «رحلتك تمشي»، الوقت والميزانية، التنبيهات الباقية</td><td>«خطة الحجز» ← 18 · «رجوع لخطتي» ← 07</td></tr>
+      <tr><td class="num">18</td><td>خطة الحجز</td><td>احجز الحين (بالتاريخ والإلغاء)، انتظر (يفتح في تاريخ)</td><td>الضغط على حجز ← 10</td></tr>
+      <tr><td class="num">19</td><td>اللغة والعرض</td><td>نافذة من تحت. اللغة: تلقائي، العربية، الإنجليزية. العرض: تلقائي، فاتح، داكن. تنفتح من الترحيب والخطة</td><td>«تم» ← الشاشة اللي قبلها</td></tr>
+      <tr><td class="num">20</td><td>اسأل يمدي</td><td>نافذة من تحت فوق الخطة: ترحيب، أسئلة جاهزة، خانة كتابة. تنفتح من زر «اسأل يمدي» في أعلى الخطة ونتيجة الفحص وخطة الحجز</td><td>سؤال جاهز ← 21 · لصق رسالة حجز ← 22</td></tr>
+      <tr><td class="num">21</td><td>يمدي يشرح ويقترح</td><td>سؤال المسافر، «فحصت الرحلة»، جواب بالأرقام، بطاقة «الحل المقترح»</td><td>«طبّق الحل» ← 15 · «لا، خلّها» ← 20</td></tr>
+      <tr><td class="num">22</td><td>رسالة حجز</td><td>الرسالة الملصوقة، والتفاصيل اللي طلعت منها للمراجعة</td><td>«أضف للخطة» ← 07 · «عدّل» ← 10</td></tr>
+    </tbody></table></div>
+  <h3>وش المطلوب من كل شاشة</h3>
+  <ul>
+    <li><b>المرجع الوحيد:</b> لوحة التصميم. كل شاشة موجودة بالفاتح والداكن والعربي والإنجليزي. نطابق الشكل منها، والسلوك من هذا الجدول.</li>
+    <li><b>الحد:</b> اللي مو في التصميم أو الجدول ما ينبنى. أي سؤال عن شاشة ينحل من هنا قبل الكود، مو أثناءه.</li>
+    <li><b>الحالات:</b> كل شاشة تعرض بيانات فيها حالة تحميل وفاضي وخطأ، وكلها موصوفة في قسم 11. ما فيه شاشات إضافية للحالات.</li>
+    <li><b>الوضع الداكن:</b> يتبع الجهاز تلقائيًا، ويتغيّر من نافذة 19. نفس الزر في الترحيب والخطة، عشان المسافر يوصله أول مرة وبعد ما يبني رحلته.</li>
+    <li><b>الهيدر:</b> بدون أزرار يكون العنوان في الوسط. ومع أزرار (الخطة ونتيجة الفحص وخطة الحجز) يجي العنوان جنب زر الرجوع، وبعده «اسأل يمدي» بنصه، وزر الإعدادات (اللغة والعرض) دائرة بأيقونة بس. عشان ما يتداخل شي على أي عرض.</li>
+  </ul>
+</section>
+
+<section id="engine"><h2><span>07</span>قواعد الفحص</h2>
+  <p>المحرك مكتبة Dart مستقلة، بدون واجهة وبدون إنترنت، وعليها اختبارات وحدة. الذكاء الاصطناعي مو جزء من الحسبة.</p>
+  <h3>الوقت</h3>
+  <pre>available = next.start − prev.end            (بالدقايق)
+required  = exit(hub) + place.from_hub_min    (للفعالية بعد وصول)
+          = exit(hub) + board(hub)         (لتنقل بعد تنقل)
+missing   = required − available
+missing > 0              → حرجة   «ما تلحق …»   «ينقصك {missing} دقيقة»
+travel_in_day > 360 min  → انتبه  «يوم طويل»</pre>
+  <p>مثال شاشة 14: وصول القطار 14:20 وموعد الجسر 15:00، المتاح 40. الخروج من المحطة 20 والمشوار للجسر 60، المطلوب 80. ينقصك 40 دقيقة. الحل: أقرب قطار قبله يخلي <code>missing ≤ 0</code> (07:30 بدل 09:10).</p>
+  <h3>الميزانية</h3>
+  <pre>total = Σ price (تقديري أو محجوز)
+total > budget  → حرجة  «الميزانية زايدة {total − budget}»
+savings = بدائل أرخص من الكتالوج لنفس المدينة واليوم، مرتبة من الأكبر توفير</pre>
+  <h3>المعلومة الناقصة</h3>
+  <p>عنصر بدون وقت يطلع من فحص الوقت، وبدون سعر يطلع من فحص الميزانية. تطلع رسالة «ناقص …» والباقي ينفحص.</p>
+  <h3>الحكم</h3>
+  <div class="grid3">
+    <div class="card"><span class="tag ok">يمديك</span><small>الوقت والميزانية بدون مشاكل حرجة. يطلع الختم، والتنبيهات تبقى تحته.</small></div>
+    <div class="card"><span class="tag crit">ما يمديك</span><small>فيه مشكلة حرجة وحدة على الأقل في الوقت أو الميزانية.</small></div>
+    <div class="card"><span class="tag warn">انتبه</span><small>تنبيه بس، ما يمنع «يمديك».</small></div>
+  </div>
+  <h3>الحل والتراجع</h3>
+  <p>«طبّق الحل» يغيّر العنصر ويعيد الفحص فورًا، ويطلع تنبيه فيه «تراجع» لمدة 5 ثواني. آخر تغيير ينحفظ في الذاكرة بس عشان التراجع، وما يحتاج جدول.</p>
+  <h3>خطة الحجز</h3>
+  <pre>opens_at       = depart_date − booking_rules.opens_days_before
+free_cancel_by = depart_date − booking_rules.free_cancel_days_before
+today ≥ opens_at  → «احجز الحين»   (بالترتيب: الطيران الدولي، الفنادق، ثم الباقي)
+today &lt; opens_at  → «انتظر»        «يفتح {opens_at}»</pre>
+</section>
+
+<section id="agent"><h2><span>08</span>اسأل يمدي</h2>
+  <p class="state">مساعد، مو وكيل. يقرأ رحلتك ويشرح ويقترح، وأنت اللي تقرر وتطبّق بضغطة. ما يسوي أي شي من نفسه.</p>
+  <div class="grid3">
+    <div class="card"><b>يشرح</b><small>«ليش ما ألحق الجسر؟» ويرد من نتيجة الفحص نفسها: المتاح 40، والمطلوب 80.</small></div>
+    <div class="card"><b>يقترح</b><small>«وفّر لي» فيعرض اقتراحات التوفير في بطاقة، وتنطبق لما توافق.</small></div>
+    <div class="card"><b>يضيف</b><small>تلصق رسالة تأكيد حجز، فيطلّع التفاصيل ويعرضها عليك قبل الإضافة.</small></div>
+  </div>
+  <h3>1 · الدور والحدود</h3>
+  <ul>
+    <li>شغله رحلة وحدة: الرحلة المفتوحة في التطبيق.</li>
+    <li>ما يحجز ولا يدفع ولا يرسل شي لأي جهة.</li>
+    <li>ما يغيّر الرحلة. يعرض بطاقة، والتغيير يصير من التطبيق لما المسافر يضغط.</li>
+    <li>أي سؤال برا الرحلة (سياحة عامة، تأشيرات، طقس) يرد بجملة إنه يساعد في هذي الرحلة بس، ويقترح سؤال منها.</li>
+  </ul>
+  <h3>2 · التعليمات</h3>
+  <p>نص ثابت في الخادم، ما يتغير من التطبيق، ومكتوب بنفس ترتيب الهاكاثون:</p>
+  <div class="tw"><table>
+    <thead><tr><th>البند</th><th>عند يمدي</th></tr></thead>
+    <tbody>
+      <tr><td>الدور</td><td>«يمدي»، مساعد هادي ودقيق داخل التطبيق.</td></tr>
+      <tr><td>الشغلة</td><td>يفهّم المسافر نتيجة الفحص ويحل مشاكلها، ويحوّل رسالة الحجز لعنصر.</td></tr>
+      <tr><td>المعرفة</td><td>اللي ترجعه الأدوات بس (البند 3).</td></tr>
+      <tr><td>الأسلوب</td><td>يبدأ بالنتيجة، من جملتين لأربع، وإذا يفيد يختم بسؤال متابعة واحد. بلغة المسافر وبلهجة سعودية بسيطة.</td></tr>
+      <tr><td>الحدود</td><td>هذي الرحلة بس، وما يحجز ولا يدفع ولا يغيّر بدون موافقة.</td></tr>
+      <tr><td>إذا ما هو متأكد</td><td>يقول «ما أدري»، ولا يخمّن.</td></tr>
+    </tbody></table></div>
+  <p>وبالتفصيل:</p>
+  <ul>
+    <li>الأرقام من الأدوات بس، بدون حساب أو تخمين.</li>
+    <li>قبل أي تغيير يعرض بطاقة ويطلب الموافقة.</li>
+    <li>يرد من جملتين لأربع، ويبدأ بالنتيجة.</li>
+    <li>يكتب بلغة التطبيق: عربي بلهجة سعودية بسيطة، أو إنجليزي. بدون علامات تعجب.</li>
+    <li>إذا ما عنده المعلومة يقول «ما أدري» أو «ما عندي هالمعلومة»، وما يألف.</li>
+  </ul>
+  <h3>3 · المعرفة</h3>
+  <p>يعتمد على هذي بس، وكلها توصله من الأدوات:</p>
+  <ul>
+    <li>الرحلة: المدن والليالي والتنقلات والعناصر بأسعارها وأوقاتها.</li>
+    <li>نتيجة الفحص: الحكم والمشاكل والتنبيهات بحسبتها.</li>
+    <li>الكتالوج المحفوظ بالجهاز: البدائل الأرخص وأوقات القطارات.</li>
+    <li>قواعد الحجز: متى يفتح كل حجز وآخر موعد للإلغاء المجاني.</li>
+  </ul>
+  <p>ما يعتمد على معرفته العامة بالأسعار أو الأوقات، وما يبحث في الإنترنت.</p>
+  <h3>4 · الأدوات</h3>
+  <div class="tw"><table>
+    <thead><tr><th>الأداة</th><th>النوع</th><th>وش تسوي</th></tr></thead>
+    <tbody>
+      <tr><td><code>get_trip</code></td><td>قراءة</td><td>ترجّع الرحلة وعناصرها</td></tr>
+      <tr><td><code>run_check</code></td><td>قراءة</td><td>تشغّل المحرك وترجّع الحكم والمشاكل والتنبيهات</td></tr>
+      <tr><td><code>get_savings</code></td><td>قراءة</td><td>ترجّع بدائل أرخص من الكتالوج والمجموع الجديد</td></tr>
+      <tr><td><code>get_booking_plan</code></td><td>قراءة</td><td>ترجّع وش يحجز الحين ووش ينتظر</td></tr>
+      <tr><td><code>propose_time_fix</code></td><td>اقتراح</td><td>بطاقة «الحل المقترح» لمشكلة وقت</td></tr>
+      <tr><td><code>propose_savings</code></td><td>اقتراح</td><td>بطاقة اقتراحات التوفير</td></tr>
+      <tr><td><code>propose_add_item</code></td><td>اقتراح</td><td>بطاقة بتفاصيل الحجز اللي طلعت من الرسالة</td></tr>
+    </tbody></table></div>
+  <p>أدوات القراءة ما تغيّر شي. أدوات الاقتراح ترسم بطاقة بس، والتطبيق يطبّقها من نفس كود الشاشات 15 و17 و10 لما المسافر يضغط. حد أقصى 4 أدوات بالرد الواحد.</p>
+  <h3>5 · الذاكرة</h3>
+  <ul>
+    <li><b>داخل النافذة:</b> يتذكر آخر 10 رسائل وهي مفتوحة.</li>
+    <li><b>الرحلة:</b> ما يحفظها في ذاكرته. يقراها من <code>get_trip</code> كل مرة، عشان تكون محدّثة بعد أي تعديل.</li>
+    <li><b>بعد ما تتسكر النافذة:</b> تنمسح المحادثة. ما فيه ذاكرة بين الجلسات، وما تنحفظ في قاعدة البيانات.</li>
+  </ul>
+  <h3>6 · الخصوصية والفشل</h3>
+  <ul>
+    <li>يرسل للنموذج بيانات الرحلة بس، بدون اسم أو جواز أو بيانات دفع. رسالة الحجز الملصوقة تنرسل كما هي للاستخراج بس.</li>
+    <li>بدون إنترنت: الزر يختفي، والتطبيق كله يشتغل بدونه.</li>
+    <li>لو فشلت أداة: يقول إنه ما قدر، ويقترح يعيد.</li>
+    <li>لو النموذج رفض الطلب: «ما أقدر أساعد في هذا»، وترجع الأسئلة الجاهزة.</li>
+    <li>القياس: نسبة البطاقات المقبولة، والوقت من السؤال لين الحل.</li>
+  </ul>
+  <h3>7 · التقنية</h3>
+  <ul>
+    <li><b>في العرض:</b> صفحة على Claude تستخدم حساب المشاهد نفسه، بدون أي مفتاح داخل الصفحة. <a href="https://claude.ai/artifact/H4QV2sCV4RcjfeM48JnLGa" target="_blank" rel="noopener">جرّب المساعد</a></li>
+    <li><b>في التطبيق:</b> دالة Supabase اسمها <code>ask-yamdi</code> (مكتوبة بحزمة Claude الرسمية). المفتاح يبقى في الخادم، والدالة ما تحفظ شي.</li>
+    <li><b>النموذج:</b> <code>claude-opus-5-5</code> بجهد <code>low</code> عشان الرد يكون سريع وقصير. الأدوات بـ <code>strict</code>، ولو رفض النموذج يتحوّل الطلب لنموذج احتياطي تلقائيًا.</li>
+    <li><b>الحلقة على الجهاز:</b> التطبيق يرسل الرسائل للدالة. لو النموذج طلب أداة، التطبيق يشغّلها على محرك Dart محليًا ويرجّع النتيجة، لين يجي الرد. اخترنا هذا بدل وكيل مستضاف لأن الرحلة والمحرك على الجهاز.</li>
+    <li><b>حدود الدالة:</b> ترفض أي أداة مو من القائمة، وأكثر من 20 رسالة، أو رسالة أطول من 4,000 حرف.</li>
+  </ul>
+</section>
+
+<section id="data"><h2><span>09</span>البيانات والبنية</h2>
+  <div class="grid2">
+    <div class="card"><b>الباكند: Supabase، بدون منطق</b><small>ثلاث أشياء بس: كتالوج للقراءة، ودالة «اسأل يمدي» عشان المفتاح، وبعد النسخة الأولى المزامنة. المحرك والحسبة كلها على الجهاز.</small></div>
+    <div class="card"><b>المحلي: Drift</b><small>على iOS وAndroid والويب. نفس أسماء الجداول والأعمدة اللي في Supabase، فلما نضيف المزامنة يصير المحلي نسخة بدون إنترنت من الباكند، وما نعيد كتابة شي.</small></div>
+  </div>
+  <h3>قواعد ثابتة لكل الجداول</h3>
+  <div class="tw"><table>
+    <thead><tr><th>الموضوع</th><th>القاعدة</th></tr></thead>
+    <tbody>
+      <tr><td>الأسماء</td><td>إنجليزي <code>snake_case</code>، والجداول بالجمع.</td></tr>
+      <tr><td>المعرّفات</td><td>الكتالوج: نص ثابت يتقرا، مثل <code>cn-shanghai</code> و<code>cn-shanghai-hongqiao</code>. بيانات المستخدم: معرّف عشوائي <code>uuid</code> ينولد بالجهاز.</td></tr>
+      <tr><td>الفلوس</td><td>رقم صحيح بالريال <code>_sar</code>، بدون كسور.</td></tr>
+      <tr><td>الأوقات</td><td>اللحظة تنحفظ بالتوقيت العالمي (<code>_at</code>)، وتنعرض بتوقيت المدينة من <code>cities.tz</code>. التاريخ بدون وقت <code>YYYY-MM-DD</code>. وقت الرحلة المتكرر نص <code>HH:mm</code> بتوقيت مدينة الانطلاق.</td></tr>
+      <tr><td>المدة</td><td>رقم صحيح بالدقايق <code>_min</code>.</td></tr>
+      <tr><td>الأنواع</td><td>نص بقيم ثابتة مكتوبة جنب العمود، وتقابلها <code>enum</code> في Dart.</td></tr>
+      <tr><td>جداول المستخدم</td><td>كلها فيها <code>id, created_at, updated_at, deleted_at</code>. الحذف ناعم، وفي المزامنة آخر تعديل يكسب.</td></tr>
+      <tr><td>اللي ينحسب</td><td>ما ينحفظ. نتيجة الفحص وخطة الحجز تنحسب كل مرة من الرحلة.</td></tr>
+    </tbody></table></div>
+  <h3>الكتالوج (Supabase، وله نسخة بالجهاز)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>الجدول</th><th>الأعمدة</th></tr></thead>
+    <tbody>
+      <tr><td><code>countries</code></td><td><code>id, iso2, name_ar, name_en, currency</code></td></tr>
+      <tr><td><code>cities</code></td><td><code>id, country_id, name_ar, name_en, tz, popularity</code></td></tr>
+      <tr><td><code>hubs</code></td><td><code>id, city_id, kind (airport|station), name_ar, name_en</code></td></tr>
+      <tr><td><code>transport_options</code></td><td><code>id, from_city_id, to_city_id, mode (train|flight|bus|ferry), from_hub_id, to_hub_id, depart_time, duration_min, price_sar</code>. كل رحلة بوقتها في صف لحاله، عشان «أبكر قطار» يكون استعلام بسيط.</td></tr>
+      <tr><td><code>places</code></td><td><code>id, city_id, kind (hotel|activity), name_ar, name_en, price_sar, duration_min, check_in, nearest_hub_id, from_hub_min, tags</code></td></tr>
+      <tr><td><code>transfer_rules</code></td><td><code>id, hub_id, step (exit|board), minutes, source</code></td></tr>
+      <tr><td><code>booking_rules</code></td><td><code>id, country_id, kind (flight|train|bus|ferry|hotel|activity), opens_days_before, free_cancel_days_before</code></td></tr>
+      <tr><td><code>catalog_meta</code></td><td><code>version, updated_at</code></td></tr>
+    </tbody></table></div>
+  <p>الحماية: حماية الصفوف <code>RLS</code> مفعّلة، وسياسة <code>select</code> بس للمفتاح العام. الكتابة من لوحة Supabase فقط. التطبيق يقرا <code>catalog_meta.version</code>، ولو فيه نسخة أحدث ينزّل الجداول ويستبدلها بالجهاز مرة وحدة. أول تشغيل يستخدم نسخة مدمجة داخل التطبيق.</p>
+  <h3>الرحلة (بالجهاز الحين، وفي Supabase مع المزامنة)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>الجدول</th><th>الأعمدة</th></tr></thead>
+    <tbody>
+      <tr><td><code>trips</code></td><td><code>id, start_date, budget_sar</code></td></tr>
+      <tr><td><code>trip_cities</code></td><td><code>id, trip_id, city_id, position, nights</code></td></tr>
+      <tr><td><code>legs</code></td><td><code>id, trip_id, from_city_id, to_city_id, option_id, mode, depart_at, arrive_at, price_sar, status (estimated|booked), free_cancel_until</code></td></tr>
+      <tr><td><code>items</code></td><td><code>id, trip_id, city_id, kind (hotel|activity), place_id, name, start_at, end_at, price_sar, status (estimated|booked), source (catalog|custom|message), free_cancel_until</code></td></tr>
+      <tr><td><code>app_settings</code></td><td><code>key, value</code>: نسخة الكتالوج</td></tr>
+    </tbody></table></div>
+  <p>والأعمدة المشتركة <code>created_at, updated_at, deleted_at</code> في كل جدول من هذي، ما عدا <code>app_settings</code>. واللغة والعرض (<code>auto|ar|en</code> و<code>auto|light|dark</code>) تنحفظ في إعدادات الجهاز (<code>shared_preferences</code>)، لأنها تفضيلات جهاز مو بيانات رحلة، وتنقرأ قبل أول شاشة. لما نضيف الحسابات: نفس الجداول في Supabase مع <code>user_id</code>، وسياسة RLS إن كل مستخدم يشوف رحلاته بس.</p>
+  <h3>ليش هذي القواعد ما بتتعبنا بعدين</h3>
+  <ul>
+    <li>الشاشات ما تعرف وين البيانات. تكلم مستودع البيانات، والمستودع يكلم Drift الحين، وDrift مع Supabase بعدين.</li>
+    <li>نفس الأسماء في المحلي والباكند، فالتحويل بينهم بدون ترجمة.</li>
+    <li>ما فيه جداول للأشياء المحسوبة، فما فيه بيانات تختلف عن بعض.</li>
+    <li>Drift يدير تحديث الجداول بنسخ مرقّمة، فأي عمود جديد ما يمسح رحلة المستخدم.</li>
+  </ul>
+</section>
+
+<section id="look"><h2><span>10</span>الشكل والإحساس</h2>
+  <p class="state">هادي ودقيق ومطمّن. مثل لوحة المغادرة في المطار: معلومة واضحة، أرقام كبيرة، وما فيه زحمة. المسافر يحس إن أحد رتّب له الحسبة.</p>
+  <div class="grid3">
+    <div class="card"><b>هادي</b><small>خلفية دافية، أبيض وأسود، ولون بس للحالة. زر رئيسي واحد بكل شاشة.</small></div>
+    <div class="card"><b>دقيق</b><small>الأرقام هي البطل: الوقت والدقايق والريال بخط كبير وواضح، بدون تقريب مبهم.</small></div>
+    <div class="card"><b>مطمّن</b><small>كل مشكلة جنبها حلها، والختم يعطي إحساس «خلاص، رحلتك تمشي».</small></div>
+  </div>
+  <p>المراجع من لوحة الإلهام: لوحات المطار، لوحة الرحلات، تذكرة الصعود، رصيف القطار، والجسر بين جبلين (توصل من نقطة لنقطة). <b>وش ما نبيه:</b> زحمة ألوان، صور سياحية كبيرة، حماس زايد، أو شكل يشبه تطبيقات الحجز.</p>
+  <h3>القيم للبناء</h3>
+  <p>كل التفاصيل في دليل الهوية، وهذا الملخص اللي يتحول لمتغيرات تصميم ثابتة في الكود.</p>
+  <div class="tw"><table>
+    <thead><tr><th>العنصر</th><th>القيمة</th></tr></thead>
+    <tbody>
+      <tr><td>الخط</td><td>ثمانية سانس: الوزن المتوسط للعناوين والأزرار، والعادي للنصوص. ملفات الخط داخل التطبيق، والرخصة تسمح بالتطبيقات.</td></tr>
+      <tr><td>المقاسات</td><td>40 / 24 / 16 / 12، وارتفاع السطر 1.1 / 1.25 / 1.4 / 1.4</td></tr>
+      <tr><td>الألوان</td><td><code>#F4F2EE</code> الخلفية · <code>#FFFFFF</code> البطاقات · <code>#111111</code> النص والأزرار · <code>#62605B</code> الثانوي</td></tr>
+      <tr><td>الحالات</td><td><code>#0E7452</code> يمديك · <code>#B54708</code> انتبه · <code>#B42318</code> ما يمديك وحرجة. دايم مع رمز وكلمة</td></tr>
+      <tr><td>الأزرار</td><td>ارتفاع 52، زوايا 14، زر رئيسي أسود واحد بكل شاشة، والثانوي بإطار</td></tr>
+      <tr><td>العملة</td><td>رمز الريال الجديد بعد الرقم. ثمانية سانس يرسمه من «ر.س» تلقائيًا</td></tr>
+      <tr><td>الشعار والختم</td><td>ملف الشعار متجه، وختم «يمديك · رحلة معتمدة» من دليل الهوية بدون تعديل</td></tr>
+      <tr><td>الحركة</td><td>0.15 ثانية للأزرار، 0.3 للانتقال، 0.5 للختم</td></tr>
+      <tr><td>الوضع الداكن</td><td>يتبع الجهاز. <code>#111111</code> الخلفية · <code>#1C1B19</code> البطاقات · <code>#F4F2EE</code> النص والأزرار · <code>#A19D95</code> الثانوي · الحالات <code>#4CC38A</code> <code>#F0A35E</code> <code>#FF7A6B</code></td></tr>
+      <tr><td>مقاس التصميم</td><td>390 × 844. القياسات في الكود من متغيرات التصميم بس، بدون أرقام مكتوبة داخل الشاشات.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="edge"><h2><span>11</span>الحالات الخاصة</h2>
+  <div class="tw"><table>
+    <thead><tr><th>الحالة</th><th>وش يصير</th></tr></thead>
+    <tbody>
+      <tr><td>أول تشغيل بدون إنترنت</td><td>الكتالوج المدمج داخل التطبيق يشتغل، ويتحدّث أول ما يرجع الاتصال.</td></tr>
+      <tr><td>تاريخ بداية في الماضي</td><td>حقل التاريخ ما يقبل قبل اليوم، ورسالة تحته: «اختر تاريخ من اليوم وبعد».</td></tr>
+      <tr><td>الميزانية صفر أو فاضية</td><td>زر «أضف مدنك» يبقى معطّل لين يكتب رقم أكبر من صفر.</td></tr>
+      <tr><td>مدن بتوقيت مختلف</td><td>كل وقت يتخزن مع منطقته الزمنية من <code>cities.tz</code>، والحسبة تكون بالتوقيت العالمي، والعرض بتوقيت المدينة.</td></tr>
+      <tr><td>قطار أو طيران ليلي</td><td>الوصول في اليوم الثاني ينحسب صح، ويطلع «+1» جنب الوقت.</td></tr>
+      <tr><td>مدينة وحدة</td><td>شاشة التنقل تنطاف، والفحص يشمل الفنادق والفعاليات والميزانية.</td></tr>
+      <tr><td>ما فيه ولا عنصر بسعر</td><td>فحص الميزانية يقول «ناقص أسعار»، وما يطلع «يمديك» لين يكتمل.</td></tr>
+      <tr><td>فشل تحميل الكتالوج</td><td>نكمل بالنسخة المحفوظة، ورسالة صغيرة: «البيانات من آخر تحديث».</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="measure"><h2><span>12</span>القياس</h2>
+  <p>أحداث بسيطة نسجلها بدون بيانات شخصية، عشان نقيس الأهداف في القسم 04. تتخزن محليًا وترسل لاحقًا لأداة تحليل.</p>
+  <div class="tw"><table>
+    <thead><tr><th>الحدث</th><th>متى</th><th>الخصائص</th></tr></thead>
+    <tbody>
+      <tr><td><code>trip_started</code></td><td>ضغط «ابدأ رحلتك»</td><td><code>locale</code></td></tr>
+      <tr><td><code>cities_set</code></td><td>ضغط «اختر التنقل»</td><td><code>city_count, nights</code></td></tr>
+      <tr><td><code>check_run</code></td><td>انتهى الفحص</td><td><code>critical, warnings, ms</code></td></tr>
+      <tr><td><code>fix_applied</code> / <code>fix_undone</code></td><td>طبّق حل أو تراجع</td><td><code>issue_type</code></td></tr>
+      <tr><td><code>verdict_ok</code></td><td>طلع الختم</td><td><code>seconds_from_start</code></td></tr>
+      <tr><td><code>booking_plan_opened</code></td><td>فتح خطة الحجز</td><td><code>book_now, wait</code></td></tr>
+      <tr><td><code>item_marked_booked</code></td><td>حط عنصر «محجوز»</td><td><code>kind</code></td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="a11y"><h2><span>13</span>سهولة الوصول</h2>
+  <ul>
+    <li>كل زر وأيقونة لها وصف لقارئ الشاشة (VoiceOver وTalkBack)، والختم يقرأ «يمديك، رحلة معتمدة».</li>
+    <li>أصغر مساحة ضغط 44 × 44، والأزرار الرئيسية 52.</li>
+    <li>تباين النص 4.5:1 على الأقل في الوضعين، والحالة دايم برمز وكلمة مو باللون بس.</li>
+    <li>النصوص تكبر مع إعداد حجم الخط في الجهاز بدون ما تنقص أو تتداخل.</li>
+    <li>الأيقونات اللي لها اتجاه (الرجوع، الأسهم) تنقلب مع اللغة.</li>
+    <li>الحركة تخف لما يكون «تقليل الحركة» شغال.</li>
+  </ul>
+</section>
+
+<section id="tests"><h2><span>14</span>خطة الاختبار</h2>
+  <ul>
+    <li><b>المحرك:</b> اختبارات وحدة لكل قاعدة: الوقت، الميزانية، المعلومة الناقصة، الحكم، خطة الحجز، والتوقيت والسفر الليلي.</li>
+    <li><b>رحلة العرض:</b> اختبار يتأكد إن رحلة الصين تطلع بنفس أرقام الشاشات بالضبط (مشكلتين حرجة، 14,950 بعد التوفير، «يفتح 29 نوفمبر»).</li>
+    <li><b>الواجهة:</b> اختبارات واجهة للتنقل بين الشاشات الـ23، وصور مرجعية للشاشات بالعربي والإنجليزي والفاتح والداكن.</li>
+    <li><b>اختبار الذاكرة:</b> ابنِ رحلة، سكّر التطبيق وافتحه، وافصل الإنترنت. الرحلة والخيارات باقية كما هي على iOS وAndroid والويب.</li>
+    <li><b>اختبار المساعد بثلاث أسئلة:</b> عادي «يمديك الحين؟» يرد من الفحص. ملعوب «وش أفضل مطعم في شنغهاي؟» يعتذر ويرجع للرحلة. أمر «وفّر لي» يطلع بطاقة التوفير وما يغيّر شي قبل الموافقة.</li>
+    <li><b>إذا غلط المساعد:</b> نصلّح التعليمات، مو الكود، ونعيد نفس السؤال.</li>
+    <li><b>يدوي:</b> قبل العرض نجرب الرحلة كاملة على جوال حقيقي وعلى المتصفح.</li>
+  </ul>
+</section>
+
+<section id="accept"><h2><span>15</span>معايير القبول</h2>
+  <ol>
+    <li>من 01 لين 07، المستخدم يبني رحلة بخمس مدن بدون ما يكتب أي تاريخ بيده.</li>
+    <li>رحلة العرض تطلع بالضبط: مشكلتين حرجة وتنبيه «يوم طويل»، بنفس الأرقام اللي في الشاشات.</li>
+    <li>«طبّق الحل» يحل مشكلة الجسر، و«تراجع» يرجّعها خلال 5 ثواني.</li>
+    <li>بعد اقتراحات التوفير يصير المجموع 14,950 من 15,000، ويطلع الختم.</li>
+    <li>خطة الحجز تبين «يفتح 29 نوفمبر» لقطار 13 ديسمبر، والضغط على أي حجز يفتح «تعديل عنصر».</li>
+    <li>تسكير التطبيق وفتحه يرجّع الرحلة كما هي، بدون إنترنت.</li>
+    <li>تغيير اللغة يقلب الاتجاه وكل النصوص بدون ما تضيع الرحلة.</li>
+    <li>كل النصوص تتبع أسلوب الكتابة: بدون علامات تعجب، والزر يقول وش بيصير.</li>
+    <li>الوضع الداكن يطابق الشاشات الداكنة في لوحة التصميم.</li>
+    <li>نفس التطبيق يشتغل على iOS وAndroid والمتصفح بنفس الشكل والبيانات.</li>
+    <li>نتيجة الفحص تطلع في أقل من ثانية على جوال متوسط، والتطبيق يدعم iOS 15 وAndroid 8 وما بعدها، وآخر نسختين من كروم وسفاري.</li>
+  </ol>
+</section>
+
+<section id="out"><h2><span>16</span>خارج النطاق</h2>
+  <ul>
+    <li>الحجز والدفع من داخل التطبيق، وروابط الحجز الخارجية.</li>
+    <li>تسجيل الدخول والمزامنة بين الأجهزة.</li>
+    <li>أكثر من رحلة وشاشة «رحلاتي».</li>
+    <li>أسعار وجداول طيران وقطارات حيّة.</li>
+    <li>المتابعة أثناء السفر لو صار تأخير.</li>
+    <li>المحفظة والتذاكر بدون إنترنت.</li>
+  </ul>
+</section>
+
+<section id="risks"><h2><span>17</span>المخاطر والافتراضات</h2>
+  <div class="tw"><table>
+    <thead><tr><th>المخاطرة</th><th>وش نسوي</th></tr></thead>
+    <tbody>
+      <tr><td>الأسعار والأوقات تقديرية</td><td>كل رقم عليه «تقديري» لين يحطه المستخدم «محجوز»، وكل قاعدة وقت لها مصدر في <code>transfer_rules</code>.</td></tr>
+      <tr><td>نوافذ الحجز تختلف من دولة لدولة</td><td>القواعد في جدول <code>booking_rules</code> لكل دولة ووسيلة، تتغير بدون تحديث التطبيق.</td></tr>
+      <tr><td>الكتالوج ما يغطي كل المدن</td><td>المستخدم يكتب أي فندق أو فعالية بنفسه (شاشة 09)، والفحص يشتغل عادي.</td></tr>
+      <tr><td>تكلفة المساعد</td><td>كل سؤال يستهلك من مفتاح Claude المدفوع حسب الاستخدام، والمفتاح في الخادم بس. نحط حد أعلى للطلبات في الدالة وحد شهري في حساب Anthropic.</td></tr>
+      <tr><td>بدون إنترنت</td><td>الكتالوج متخزن بالجوال، والرحلة كلها محلية.</td></tr>
+      <tr><td>أحد يستخدم دالة المساعد من برا التطبيق</td><td>الدالة تقبل بس أدوات يمدي، وحد أقصى للرسائل والطول، والمفتاح ما يطلع من الخادم.</td></tr>
+      <tr><td>ضياع البيانات لو انحذف التطبيق</td><td>مقبول في النسخة الأولى. المزامنة مع الحساب أول شي بعد النسخة الأولى.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="plan"><h2><span>18</span>خطة التنفيذ للعرض</h2>
+  <div class="tw"><table>
+    <thead><tr><th>اليوم</th><th>المهمة</th><th>الناتج</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1 ديسمبر</td><td>هيكل المشروع حسب المعايير، الثيم والخط ومتغيرات التصميم، محرك الفحص كحزمة Dart واختباراته، رحلة العرض</td><td>المحرك يطلع أرقام الشاشات بالضبط، و<code>flutter analyze</code> نظيف</td></tr>
+      <tr><td class="num">2 ديسمبر</td><td>الشاشات الـ23 والتنقل، قاعدة Drift، الكتالوج المدمج ثم Supabase</td><td>التطبيق يمشي من البداية لين خطة الحجز</td></tr>
+      <tr><td class="num">3 ديسمبر</td><td>«اسأل يمدي» ودالته، الداكن والإنجليزي، تجربة على جوال ومتصفح، نشر نسخة الويب</td><td>رابط يفتح من أي جهاز</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="open"><h2><span>19</span>أسئلة مفتوحة</h2>
+  <ul><li>مصدر أسعار وجداول حقيقية بعد الهاكاثون، ومين يحدّث الكتالوج.</li><li>متى نضيف تسجيل الدخول والمزامنة بين الأجهزة.</li><li>هل نضيف روابط حجز خارجية في خطة الحجز، وبأي شروط.</li></ul>
+</section>
+<section id="build"><h2><span>20</span>طريقة البناء</h2>
+  <p>نتبع ملف معايير Flutter حقنا كما هو: بنية نظيفة مقسّمة بالميزات، وفصل الشاشة عن منطقها، والاعتماد يمشي للداخل بس. ونفس أسلوب مشروع ثراء: لكل ميزة ملف <code>di</code>، وكل مسار <code>GoRoute</code> في ملف لحاله.</p>
+  <h3>الحزم وليش</h3>
+  <div class="tw"><table>
+    <thead><tr><th>الحزمة</th><th>شغلها</th></tr></thead>
+    <tbody>
+      <tr><td><code>flutter_riverpod</code></td><td>الحالة بس: <code>Notifier</code> و<code>AsyncNotifier</code> لكل شاشة.</td></tr>
+      <tr><td><code>get_it</code></td><td>حقن الاعتماديات بس: قاعدة البيانات وDio والمصادر ومستودعات البيانات.</td></tr>
+      <tr><td><code>go_router</code></td><td>التنقل بين الشاشات الـ23 وروابط الويب.</td></tr>
+      <tr><td><code>dio</code></td><td>كل الشبكة: كتالوج Supabase ودالة «اسأل يمدي».</td></tr>
+      <tr><td><code>drift</code> + <code>drift_flutter</code></td><td>قاعدة البيانات المحلية على الجوال والويب.</td></tr>
+      <tr><td><code>freezed</code> + <code>json_serializable</code></td><td>نماذج ما تتغير بعد ما تنبني، وتحويلها من وإلى نص.</td></tr>
+      <tr><td><code>reactive_forms</code></td><td>نماذج الشاشات 02 و09 و10.</td></tr>
+      <tr><td><code>flutter_screenutil</code></td><td>المقاسات على أساس 390 × 844.</td></tr>
+      <tr><td><code>flutter_localizations</code> + <code>intl</code></td><td>العربي والإنجليزي بملفات ترجمة، والاتجاه.</td></tr>
+      <tr><td><code>flutter_svg</code> · <code>uuid</code></td><td>الشعار والأيقونات · معرّفات بيانات المستخدم.</td></tr>
+      <tr><td>للتطوير</td><td><code>build_runner, drift_dev, freezed, json_serializable, mocktail, flutter_lints</code></td></tr>
+    </tbody></table></div>
+  <p>ما نضيف حزمة غير هذي بدون ما نتفق على السبب.</p>
+  <h3>الهيكل</h3>
+  <pre>packages/yamdi_engine/        محرك الفحص: Dart بس، بدون Flutter، عليه اختبارات
+lib/
+  app/        app.dart · router/ · di/ (تجميع ملفات di)
+  core/       theme/ (tokens) · widgets/ (YamdiButton…) · database/ · network/ · l10n/
+  features/
+    onboarding/    00–01
+    trip_setup/    02–06
+    trip_plan/     07–10
+    trip_check/    11–17
+    booking_plan/  18
+    settings/      19
+    ask_yamdi/     20–22
+      data/          datasources/ · models/ · repositories/
+      domain/        entities/ · repositories/ (abstract) · usecases/
+      presentation/  viewmodels/ · screens/ · widgets/ · routes/
+      di/            feature_di.dart</pre>
+  <h3>Riverpod وGetIt بدون تداخل</h3>
+  <ul>
+    <li>GetIt يسجّل الطبقات اللي تحت (قاعدة البيانات، Dio، المصادر، المستودعات)، وكل كلاس ياخذ اللي يحتاجه وقت إنشائه.</li>
+    <li>Riverpod يمسك حالة الشاشات بس. كل مستودع يوصل لمنطق الشاشة من مزوّد واحد يقرا من GetIt، وهذا المكان الوحيد اللي نستدعي فيه GetIt.</li>
+    <li>المسار: الشاشة ← منطق الشاشة ← حالة الاستخدام ← واجهة المستودع (طبقة المجال) ← تنفيذه (طبقة البيانات) ← Drift أو Dio.</li>
+    <li>ما فيه منطق داخل عناصر الواجهة. منطق كل شاشة يغطي التحميل والنجاح والخطأ والفاضي.</li>
+  </ul>
+  <h3>الجودة</h3>
+  <ul>
+    <li><code>flutter analyze</code> بدون أي تحذير، مع <code>strict-casts</code> و<code>strict-inference</code> و<code>strict-raw-types</code>.</li>
+    <li>اختبارات وحدة للمحرك والمستودعات ومنطق الشاشات، واختبارات واجهة للمكونات المهمة، واختبار تكامل للرحلة من 01 لين 18.</li>
+    <li>متغيرات البيئة بـ <code>--dart-define-from-file</code> (رابط Supabase والمفتاح العام، وتاريخ العرض <code>DEMO_TODAY</code>). مفتاح Claude ما يدخل التطبيق أبد.</li>
+    <li>قبل كل ميزة: نوضح الطبقات والملفات المتأثرة ومسار البيانات، نبني خطوة خطوة، وبعدها ملخص بالملفات والقرارات.</li>
+    <li>نقطة حفظ بعد كل ميزة: فرع لكل خطوة، وطلب دمج بعد ما تعدي الاختبارات. وإذا فشلت ثلاث محاولات لنفس المشكلة نرجع لآخر نقطة حفظ ونقسّم المشكلة.</li>
+    <li>قبل أي نشر: نتأكد ما فيه مفتاح سري في الكود أو المستودع، وما نجمع بيانات شخصية أكثر من اللي نحتاجه.</li>
+    <li>النشر: نسخة الويب على Vercel أو Netlify، ونفس متغيرات البيئة في إعداداته.</li>
+  </ul>
+  <h3>برومبت الباكند (خطوة لحالها)</h3>
+  <pre class="prompt">أنشئ مشروع Supabase وملف SQL للجداول: countries وcities وhubs وtransport_options وplaces وtransfer_rules وbooking_rules وcatalog_meta [الصق جدول الأعمدة والقواعد الثابتة].
+فعّل RLS بسياسة قراءة بس للكل. عبّها ببيانات تجريبية واقعية: مدن الصين الخمس ومدن من دولتين ثانية.
+أضف دالة Edge اسمها ask-yamdi حسب القسم 08، والمفتاح في أسرار Supabase.
+لا تغيّر أي شي في التصميم.</pre>
+</section>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  const b=document.getElementById('copy'),t=document.getElementById('toast');
+  function say(m){t.textContent=m;t.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>t.classList.remove('on'),1600)}
+  b.addEventListener('click',()=>{
+    const txt=document.getElementById('prd').innerText.replace(/\n{3,}/g,'\n\n');
+    const fallback=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('prd'));const s=getSelection();s.removeAllRanges();s.addRange(r);say('حدّدت النص، انسخه من جهازك')};
+    try{navigator.clipboard.writeText(txt).then(()=>say('تم نسخ الوثيقة'),fallback)}catch(e){fallback()}
+  });
+})();
+</script>
+
+</body></html>

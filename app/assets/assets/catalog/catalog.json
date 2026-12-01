@@ -1,0 +1,618 @@
+{
+  "version": 1,
+  "countries": [
+    {
+      "id": "cn",
+      "iso2": "CN",
+      "name_ar": "الصين",
+      "name_en": "China",
+      "currency": "CNY"
+    },
+    {
+      "id": "jp",
+      "iso2": "JP",
+      "name_ar": "اليابان",
+      "name_en": "Japan",
+      "currency": "JPY"
+    },
+    {
+      "id": "tr",
+      "iso2": "TR",
+      "name_ar": "تركيا",
+      "name_en": "Türkiye",
+      "currency": "TRY"
+    }
+  ],
+  "cities": [
+    {
+      "id": "cn-shanghai",
+      "country_id": "cn",
+      "name_ar": "شنغهاي",
+      "name_en": "Shanghai",
+      "tz": "Asia/Shanghai",
+      "utc_offset_min": 480,
+      "popularity": 100
+    },
+    {
+      "id": "cn-beijing",
+      "country_id": "cn",
+      "name_ar": "بكين",
+      "name_en": "Beijing",
+      "tz": "Asia/Shanghai",
+      "utc_offset_min": 480,
+      "popularity": 95
+    },
+    {
+      "id": "cn-guangzhou",
+      "country_id": "cn",
+      "name_ar": "قوانزو",
+      "name_en": "Guangzhou",
+      "tz": "Asia/Shanghai",
+      "utc_offset_min": 480,
+      "popularity": 90
+    },
+    {
+      "id": "cn-chengdu",
+      "country_id": "cn",
+      "name_ar": "تشنغدو",
+      "name_en": "Chengdu",
+      "tz": "Asia/Shanghai",
+      "utc_offset_min": 480,
+      "popularity": 85
+    },
+    {
+      "id": "cn-shenzhen",
+      "country_id": "cn",
+      "name_ar": "شنزن",
+      "name_en": "Shenzhen",
+      "tz": "Asia/Shanghai",
+      "utc_offset_min": 480,
+      "popularity": 80
+    },
+    {
+      "id": "cn-guilin",
+      "country_id": "cn",
+      "name_ar": "قويلين",
+      "name_en": "Guilin",
+      "tz": "Asia/Shanghai",
+      "utc_offset_min": 480,
+      "popularity": 70
+    },
+    {
+      "id": "cn-zhangjiajie",
+      "country_id": "cn",
+      "name_ar": "تشانغجياجيه",
+      "name_en": "Zhangjiajie",
+      "tz": "Asia/Shanghai",
+      "utc_offset_min": 480,
+      "popularity": 65
+    },
+    {
+      "id": "cn-shenyang",
+      "country_id": "cn",
+      "name_ar": "شنيانغ",
+      "name_en": "Shenyang",
+      "tz": "Asia/Shanghai",
+      "utc_offset_min": 480,
+      "popularity": 40
+    },
+    {
+      "id": "jp-tokyo",
+      "country_id": "jp",
+      "name_ar": "طوكيو",
+      "name_en": "Tokyo",
+      "tz": "Asia/Tokyo",
+      "utc_offset_min": 540,
+      "popularity": 60
+    },
+    {
+      "id": "jp-kyoto",
+      "country_id": "jp",
+      "name_ar": "كيوتو",
+      "name_en": "Kyoto",
+      "tz": "Asia/Tokyo",
+      "utc_offset_min": 540,
+      "popularity": 55
+    },
+    {
+      "id": "jp-osaka",
+      "country_id": "jp",
+      "name_ar": "أوساكا",
+      "name_en": "Osaka",
+      "tz": "Asia/Tokyo",
+      "utc_offset_min": 540,
+      "popularity": 50
+    },
+    {
+      "id": "tr-istanbul",
+      "country_id": "tr",
+      "name_ar": "إسطنبول",
+      "name_en": "Istanbul",
+      "tz": "Europe/Istanbul",
+      "utc_offset_min": 180,
+      "popularity": 58
+    },
+    {
+      "id": "tr-antalya",
+      "country_id": "tr",
+      "name_ar": "أنطاليا",
+      "name_en": "Antalya",
+      "tz": "Europe/Istanbul",
+      "utc_offset_min": 180,
+      "popularity": 45
+    }
+  ],
+  "transport_options": [
+    {
+      "id": "sh-gz-train-0800",
+      "from_city_id": "cn-shanghai",
+      "to_city_id": "cn-guangzhou",
+      "mode": "train",
+      "depart_time": "08:00",
+      "duration_min": 430,
+      "price_sar": 380,
+      "is_default": true
+    },
+    {
+      "id": "sh-gz-flight-1000",
+      "from_city_id": "cn-shanghai",
+      "to_city_id": "cn-guangzhou",
+      "mode": "flight",
+      "depart_time": "10:00",
+      "duration_min": 150,
+      "price_sar": 520,
+      "is_default": false
+    },
+    {
+      "id": "gz-gl-train-0900",
+      "from_city_id": "cn-guangzhou",
+      "to_city_id": "cn-guilin",
+      "mode": "train",
+      "depart_time": "09:00",
+      "duration_min": 160,
+      "price_sar": 75,
+      "is_default": true
+    },
+    {
+      "id": "gz-gl-bus-0800",
+      "from_city_id": "cn-guangzhou",
+      "to_city_id": "cn-guilin",
+      "mode": "bus",
+      "depart_time": "08:00",
+      "duration_min": 390,
+      "price_sar": 110,
+      "is_default": false
+    },
+    {
+      "id": "gl-zj-train-0910",
+      "from_city_id": "cn-guilin",
+      "to_city_id": "cn-zhangjiajie",
+      "mode": "train",
+      "depart_time": "09:10",
+      "duration_min": 310,
+      "price_sar": 160,
+      "is_default": true
+    },
+    {
+      "id": "gl-zj-train-0730",
+      "from_city_id": "cn-guilin",
+      "to_city_id": "cn-zhangjiajie",
+      "mode": "train",
+      "depart_time": "07:30",
+      "duration_min": 310,
+      "price_sar": 160,
+      "is_default": false
+    },
+    {
+      "id": "zj-sz-flight-1100",
+      "from_city_id": "cn-zhangjiajie",
+      "to_city_id": "cn-shenzhen",
+      "mode": "flight",
+      "depart_time": "11:00",
+      "duration_min": 105,
+      "price_sar": 600,
+      "is_default": true
+    },
+    {
+      "id": "zj-sz-train-0830",
+      "from_city_id": "cn-zhangjiajie",
+      "to_city_id": "cn-shenzhen",
+      "mode": "train",
+      "depart_time": "08:30",
+      "duration_min": 500,
+      "price_sar": 340,
+      "is_default": false
+    },
+    {
+      "id": "tk-ky-train-0900",
+      "from_city_id": "jp-tokyo",
+      "to_city_id": "jp-kyoto",
+      "mode": "train",
+      "depart_time": "09:00",
+      "duration_min": 135,
+      "price_sar": 540,
+      "is_default": true
+    },
+    {
+      "id": "ky-os-train-1000",
+      "from_city_id": "jp-kyoto",
+      "to_city_id": "jp-osaka",
+      "mode": "train",
+      "depart_time": "10:00",
+      "duration_min": 30,
+      "price_sar": 25,
+      "is_default": true
+    },
+    {
+      "id": "is-an-flight-1200",
+      "from_city_id": "tr-istanbul",
+      "to_city_id": "tr-antalya",
+      "mode": "flight",
+      "depart_time": "12:00",
+      "duration_min": 75,
+      "price_sar": 280,
+      "is_default": true
+    }
+  ],
+  "places": [
+    {
+      "id": "sh-hotel",
+      "city_id": "cn-shanghai",
+      "kind": "hotel",
+      "name_ar": "فندق شنغهاي",
+      "name_en": "Shanghai hotel",
+      "price_sar": 550,
+      "check_in": "15:00"
+    },
+    {
+      "id": "sh-hotel-budget",
+      "city_id": "cn-shanghai",
+      "kind": "hotel",
+      "name_ar": "فندق شنغهاي (أرخص)",
+      "name_en": "Shanghai hotel (budget)",
+      "price_sar": 250,
+      "check_in": "15:00"
+    },
+    {
+      "id": "sh-cruise",
+      "city_id": "cn-shanghai",
+      "kind": "activity",
+      "name_ar": "كروز نهر هوانغبو",
+      "name_en": "Huangpu River cruise",
+      "price_sar": 350,
+      "default_time": "18:30",
+      "duration_min": 120
+    },
+    {
+      "id": "sh-tower",
+      "city_id": "cn-shanghai",
+      "kind": "activity",
+      "name_ar": "برج شنغهاي",
+      "name_en": "Shanghai Tower",
+      "price_sar": 180,
+      "default_time": "10:00",
+      "duration_min": 120
+    },
+    {
+      "id": "sh-yu",
+      "city_id": "cn-shanghai",
+      "kind": "activity",
+      "name_ar": "حديقة يو",
+      "name_en": "Yu Garden",
+      "price_sar": 60,
+      "default_time": "09:30",
+      "duration_min": 90
+    },
+    {
+      "id": "sh-disney",
+      "city_id": "cn-shanghai",
+      "kind": "activity",
+      "name_ar": "ديزني شنغهاي",
+      "name_en": "Shanghai Disneyland",
+      "price_sar": 600,
+      "default_time": "09:00",
+      "duration_min": 600
+    },
+    {
+      "id": "gz-hotel",
+      "city_id": "cn-guangzhou",
+      "kind": "hotel",
+      "name_ar": "فندق قوانزو",
+      "name_en": "Guangzhou hotel",
+      "price_sar": 450,
+      "check_in": "15:00"
+    },
+    {
+      "id": "gz-canton",
+      "city_id": "cn-guangzhou",
+      "kind": "activity",
+      "name_ar": "برج كانتون",
+      "name_en": "Canton Tower",
+      "price_sar": 520,
+      "default_time": "19:00",
+      "duration_min": 120
+    },
+    {
+      "id": "gz-chen",
+      "city_id": "cn-guangzhou",
+      "kind": "activity",
+      "name_ar": "معبد عائلة تشن",
+      "name_en": "Chen Clan Academy",
+      "price_sar": 40,
+      "default_time": "10:00",
+      "duration_min": 90
+    },
+    {
+      "id": "gl-hotel",
+      "city_id": "cn-guilin",
+      "kind": "hotel",
+      "name_ar": "فندق قويلين",
+      "name_en": "Guilin hotel",
+      "price_sar": 1050,
+      "check_in": "15:00"
+    },
+    {
+      "id": "gl-li",
+      "city_id": "cn-guilin",
+      "kind": "activity",
+      "name_ar": "رحلة نهر لي",
+      "name_en": "Li River cruise",
+      "price_sar": 1450,
+      "default_time": "08:30",
+      "duration_min": 300
+    },
+    {
+      "id": "gl-reed",
+      "city_id": "cn-guilin",
+      "kind": "activity",
+      "name_ar": "كهف ريد فلوت",
+      "name_en": "Reed Flute Cave",
+      "price_sar": 120,
+      "default_time": "14:00",
+      "duration_min": 90
+    },
+    {
+      "id": "zj-hotel",
+      "city_id": "cn-zhangjiajie",
+      "kind": "hotel",
+      "name_ar": "فندق تشانغجياجيه",
+      "name_en": "Zhangjiajie hotel",
+      "price_sar": 350,
+      "check_in": "15:00"
+    },
+    {
+      "id": "zj-bridge",
+      "city_id": "cn-zhangjiajie",
+      "kind": "activity",
+      "name_ar": "جسر الزجاج",
+      "name_en": "Glass Bridge",
+      "price_sar": 280,
+      "default_time": "15:00",
+      "duration_min": 120,
+      "from_hub_min": 60
+    },
+    {
+      "id": "zj-tianmen",
+      "city_id": "cn-zhangjiajie",
+      "kind": "activity",
+      "name_ar": "جبل تيانمن",
+      "name_en": "Tianmen Mountain",
+      "price_sar": 1020,
+      "default_time": "08:00",
+      "duration_min": 480,
+      "from_hub_min": 45
+    },
+    {
+      "id": "sz-hotel",
+      "city_id": "cn-shenzhen",
+      "kind": "hotel",
+      "name_ar": "فندق شنزن",
+      "name_en": "Shenzhen hotel",
+      "price_sar": 2125,
+      "check_in": "15:00"
+    },
+    {
+      "id": "sz-window",
+      "city_id": "cn-shenzhen",
+      "kind": "activity",
+      "name_ar": "نافذة العالم",
+      "name_en": "Window of the World",
+      "price_sar": 250,
+      "default_time": "10:00",
+      "duration_min": 300
+    },
+    {
+      "id": "bj-hotel",
+      "city_id": "cn-beijing",
+      "kind": "hotel",
+      "name_ar": "فندق بكين",
+      "name_en": "Beijing hotel",
+      "price_sar": 600,
+      "check_in": "15:00"
+    },
+    {
+      "id": "bj-forbidden",
+      "city_id": "cn-beijing",
+      "kind": "activity",
+      "name_ar": "المدينة المحرمة",
+      "name_en": "Forbidden City",
+      "price_sar": 120,
+      "default_time": "09:00",
+      "duration_min": 240
+    },
+    {
+      "id": "bj-wall",
+      "city_id": "cn-beijing",
+      "kind": "activity",
+      "name_ar": "سور الصين العظيم",
+      "name_en": "Great Wall",
+      "price_sar": 350,
+      "default_time": "08:00",
+      "duration_min": 480
+    },
+    {
+      "id": "cd-hotel",
+      "city_id": "cn-chengdu",
+      "kind": "hotel",
+      "name_ar": "فندق تشنغدو",
+      "name_en": "Chengdu hotel",
+      "price_sar": 400,
+      "check_in": "15:00"
+    },
+    {
+      "id": "cd-panda",
+      "city_id": "cn-chengdu",
+      "kind": "activity",
+      "name_ar": "محمية الباندا",
+      "name_en": "Panda Base",
+      "price_sar": 130,
+      "default_time": "08:30",
+      "duration_min": 180
+    },
+    {
+      "id": "tk-hotel",
+      "city_id": "jp-tokyo",
+      "kind": "hotel",
+      "name_ar": "فندق طوكيو",
+      "name_en": "Tokyo hotel",
+      "price_sar": 900,
+      "check_in": "15:00"
+    },
+    {
+      "id": "tk-tower",
+      "city_id": "jp-tokyo",
+      "kind": "activity",
+      "name_ar": "برج طوكيو",
+      "name_en": "Tokyo Tower",
+      "price_sar": 110,
+      "default_time": "18:00",
+      "duration_min": 90
+    },
+    {
+      "id": "is-hotel",
+      "city_id": "tr-istanbul",
+      "kind": "hotel",
+      "name_ar": "فندق إسطنبول",
+      "name_en": "Istanbul hotel",
+      "price_sar": 500,
+      "check_in": "15:00"
+    },
+    {
+      "id": "is-bosphorus",
+      "city_id": "tr-istanbul",
+      "kind": "activity",
+      "name_ar": "رحلة البوسفور",
+      "name_en": "Bosphorus cruise",
+      "price_sar": 150,
+      "default_time": "17:00",
+      "duration_min": 120
+    }
+  ],
+  "booking_rules": [
+    {
+      "id": "cn-flight",
+      "country_id": "cn",
+      "kind": "flight",
+      "opens_days_before": 330,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "cn-train",
+      "country_id": "cn",
+      "kind": "train",
+      "opens_days_before": 14,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "cn-bus",
+      "country_id": "cn",
+      "kind": "bus",
+      "opens_days_before": 14,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "cn-ferry",
+      "country_id": "cn",
+      "kind": "ferry",
+      "opens_days_before": 30,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "cn-hotel",
+      "country_id": "cn",
+      "kind": "hotel",
+      "opens_days_before": 365,
+      "free_cancel_days_before": 2
+    },
+    {
+      "id": "jp-flight",
+      "country_id": "jp",
+      "kind": "flight",
+      "opens_days_before": 330,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "jp-train",
+      "country_id": "jp",
+      "kind": "train",
+      "opens_days_before": 30,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "jp-bus",
+      "country_id": "jp",
+      "kind": "bus",
+      "opens_days_before": 14,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "jp-ferry",
+      "country_id": "jp",
+      "kind": "ferry",
+      "opens_days_before": 30,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "jp-hotel",
+      "country_id": "jp",
+      "kind": "hotel",
+      "opens_days_before": 365,
+      "free_cancel_days_before": 2
+    },
+    {
+      "id": "tr-flight",
+      "country_id": "tr",
+      "kind": "flight",
+      "opens_days_before": 330,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "tr-train",
+      "country_id": "tr",
+      "kind": "train",
+      "opens_days_before": 30,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "tr-bus",
+      "country_id": "tr",
+      "kind": "bus",
+      "opens_days_before": 14,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "tr-ferry",
+      "country_id": "tr",
+      "kind": "ferry",
+      "opens_days_before": 30,
+      "free_cancel_days_before": null
+    },
+    {
+      "id": "tr-hotel",
+      "country_id": "tr",
+      "kind": "hotel",
+      "opens_days_before": 365,
+      "free_cancel_days_before": 2
+    }
+  ]
+}
