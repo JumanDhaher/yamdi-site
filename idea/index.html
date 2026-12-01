@@ -1,0 +1,114 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="icon" type="image/png" href="../app/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>يمدي · الفكرة</title>
+<meta name="description" content="يمديك؟ تأكد إن رحلتك تمشي قبل ما تدفع.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* layout: a document with a sticky contents rail on the right; one column on phones */
+:root{
+  --paper:#F4F2EE; --card:#FFFFFF; --ink:#111111; --mut:#62605B; --line:#E3E0DA; --soft:#EEECE8;
+  --ok:#0E7452; --ok-s:#E3F5EC; --warn:#B54708; --warn-s:#FEF0E1; --crit:#B42318; --crit-s:#FEE8E6;
+  --f-body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#111111;--card:#1C1B19;--ink:#F4F2EE;--mut:#A19D95;--line:#2C2B28;--soft:#262522;--ok:#4CC38A;--ok-s:#13291F;--warn:#F0A35E;--warn-s:#2E2015;--crit:#FF7A6B;--crit-s:#331A17;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#111111;--card:#1C1B19;--ink:#F4F2EE;--mut:#A19D95;--line:#2C2B28;--soft:#262522;--ok:#4CC38A;--ok-s:#13291F;--warn:#F0A35E;--warn-s:#2E2015;--crit:#FF7A6B;--crit-s:#331A17;color-scheme:dark}
+html{direction:rtl}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-block:40px 80px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px}
+nav.toc b{font-size:13px;color:var(--mut);font-weight:500;margin-bottom:8px}
+nav.toc a{color:var(--mut);text-decoration:none;padding:5px 10px;border-radius:8px;display:flex;gap:10px}
+nav.toc a span{font-family:var(--f-mono);font-size:12px;opacity:.7;padding-top:2px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--soft);color:var(--ink);outline:none}
+main{min-width:0;display:flex;flex-direction:column;gap:56px}
+header.top{display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line);padding-bottom:32px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--mut)}
+.meta b{color:var(--ink);font-weight:500}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
+.lead{font-size:20px;line-height:1.6;margin:0;max-width:40em}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{all:unset;cursor:pointer;height:44px;padding:0 18px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;background:var(--ink);color:var(--paper)}
+.btn.gh{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+section{display:flex;flex-direction:column;gap:16px;scroll-margin-top:24px}
+h2{font-size:28px;margin:0;line-height:1.3;display:flex;gap:14px;align-items:baseline}
+h2 span{font-family:var(--f-mono);font-size:14px;color:var(--mut);font-weight:400}
+h3{font-size:18px;margin:8px 0 0}
+p{margin:0;max-width:44em}
+ul,ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px;max-width:44em}
+.card{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:inset 0 0 0 1px var(--line)}
+.state{font-size:20px;line-height:1.6;font-weight:500}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card b{display:block;margin-bottom:4px}
+.card small{color:var(--mut);font-size:14px;display:block}
+.tw{overflow-x:auto;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:640px}
+th,td{text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut);font-size:13px;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td code,p code,li code{font-family:var(--f-mono);font-size:13px;background:var(--soft);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:7px;white-space:nowrap}
+.tag.must{background:var(--ink);color:var(--paper)}.tag.ok{background:var(--ok-s);color:var(--ok)}.tag.warn{background:var(--warn-s);color:var(--warn)}.tag.crit{background:var(--crit-s);color:var(--crit)}.tag.mut{background:var(--soft);color:var(--ink)}
+.rule{border-inline-start:3px solid var(--ink);padding:4px 16px;font-weight:500}
+pre{margin:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;padding:16px 18px;overflow-x:auto;font-family:var(--f-mono);font-size:13px;line-height:1.7;direction:ltr;text-align:left;white-space:pre}
+.prompt{white-space:pre-wrap;direction:rtl;text-align:right;font-family:var(--f-body);font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.flow li{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px}
+.flow li span{font-family:var(--f-mono);font-size:12px;color:var(--mut);margin-inline-end:6px}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px}nav.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}nav.toc b{width:100%}nav.toc a{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.grid2{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}.lead,.state{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<style>
+body{margin:0}
+.wrap{max-width:880px;grid-template-columns:minmax(0,1fr)}
+.logo{width:120px;height:auto;color:var(--ink)}
+.back{color:var(--mut);text-decoration:none;font-size:14px} .back:hover{color:var(--ink)}
+.promise{background:var(--ink);color:var(--paper);border-radius:20px;padding:26px 28px;display:flex;flex-direction:column;gap:8px}
+.promise b{font-size:24px;line-height:1.4} .promise span{opacity:.8;font-size:17px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.feats .card{display:flex;flex-direction:column;gap:6px}
+.feats .n{font-family:var(--f-mono);font-size:12px;color:var(--mut)}
+.feats b{font-size:17px;margin:0}
+.feats small{font-size:14.5px;line-height:1.7}
+@page{size:A4;margin:0} @media print{body{font-size:14.5px}.wrap{padding:10mm 14mm}main{gap:24px}header.top{padding-bottom:16px;gap:8px}h1{font-size:40px}.lead,.state{font-size:17px}.promise b{font-size:20px}.feats small{font-size:13px}.back{display:none} body{-webkit-print-color-adjust:exact;print-color-adjust:exact} section,.card{break-inside:avoid}}
+</style></head><body>
+<div class="wrap"><main>
+<header class="top">
+  <a class="back" href="../">→ يمدي</a>
+  <div class="meta"><span>الفكرة · <b>اليوم الأول</b></span><span>هاكاثون نمكّن 2026</span><span>جمان يوسف ظاهر · <b>23 نوفمبر 2026</b></span></div>
+  <h1>يمدي | YAMDI</h1>
+</header>
+
+<div class="promise"><b>يمديك؟ تأكد إن رحلتك تمشي قبل ما تدفع.</b><span>لا نكتفي بتنظيم حجوزاتك، بل نتأكد أن رحلتك قابلة للتنفيذ فعلًا قبل أن تدفع ثمنها.</span></div>
+
+<section id="problem"><h2><span>01</span>المشكلة</h2>
+<p>يعاني المسافرون المستقلون، خصوصًا عند التخطيط لرحلات متعددة المدن، من صعوبة التأكد من أن خطط سفرهم قابلة للتنفيذ قبل إجراء الحجوزات والدفع.</p>
+<p>فقد يخطط المسافر للتنقل بين عدة مدن بالطيران والقطارات ووسائل النقل المختلفة، ويختار الفنادق والأنشطة، لكن يصعب عليه التأكد من توافق جميع المواعيد مع بعضها؛ فقد يكون وقت الانتقال من المطار إلى محطة القطار غير كافٍ، أو يصل إلى وجهته قبل موعد تسجيل دخول الفندق، أو يختار نشاطًا لا يتناسب مع وقت وصوله.</p>
+<p class="rule">ويقع المسافر في معضلة حقيقية: إن حجز كل شيء مبكرًا خاطر بخسارة أمواله إذا تبيّن أن الخطة لا تعمل، وإن أجّل الحجز قد لا يجد مقاعد متاحة أو يدفع أسعارًا أعلى.</p>
+<p>وفي بعض الدول لا يمكن حجز كل التنقلات مسبقًا أصلًا؛ ففي الصين مثلًا، تُطرح تذاكر القطارات عادةً قبل موعد السفر بـ15 يومًا.</p>
+<p>هذه المشكلة تؤدي إلى حجوزات غير مناسبة، وخسارة المال والوقت، أو اضطرار المسافر إلى تغيير خطته بعد الدفع. وتزداد صعوبتها عندما تكون معلومات المواصلات والحجوزات موزعة بين مصادر وتطبيقات مختلفة.</p>
+</section>
+
+<section id="audience"><h2><span>02</span>الفئة المستهدفة</h2>
+<p class="state">المسافرون المستقلون الذين يخططون رحلاتهم بأنفسهم، خصوصًا الرحلات متعددة المدن التي تتطلب التنقل بين وسائل نقل مختلفة وتنسيق حجوزات مترابطة زمنيًا، والذين يرغبون في التأكد من صلاحية خططهم قبل الالتزام بتكاليف السفر.</p>
+</section>
+
+<section id="solution"><h2><span>03</span>الحل</h2>
+<p>يمدي (YAMDI) منصة تساعد المسافر على التحقق من قابلية تنفيذ رحلته قبل الحجز والدفع، من خلال تحليل خط سير الرحلة، واكتشاف التعارضات والمخاطر، واقتراح تعديلات وترتيب ذكي للحجوزات قبل الالتزام بها.</p>
+<h3>تقوم المنصة بـ:</h3>
+<div class="feats"><div class="card"><span class="n">01</span><b>فحص الرحلة قبل الحجز</b><small>تحليل المدن ووسائل النقل ومواعيد الوصول والمغادرة والفنادق والأنشطة، واكتشاف التعارضات الزمنية ومخاطر الانتقال مع توضيح أسبابها، وعرض نتيجة واضحة لمدى جاهزية الرحلة.</small></div><div class="card"><span class="n">02</span><b>اقتراح تعديلات مناسبة</b><small>تقديم حلول تساعد المسافر على تعديل ترتيب المدن أو مواعيد التنقل والأنشطة، حتى تصبح الخطة قابلة للتنفيذ قبل الدفع.</small></div><div class="card"><span class="n">03</span><b>خطة حجز ذكية</b><small>توضيح ما يُفضّل حجزه الآن وما يمكن تأجيله، ومواعيد فتح الحجوزات وآخر موعد للإلغاء المجاني، لمساعدة المسافر على ترتيب حجوزاته وتقليل مخاطر خسارة الأموال أو عدم توفر المقاعد.</small></div><div class="card"><span class="n">04</span><b>إعادة التخطيط أثناء السفر</b><small>عند حدوث تأخير أو إلغاء، تحديد الأجزاء المتأثرة من الرحلة واقتراح بدائل مع توضيح تأثيرها على الوقت والتكلفة.</small></div><div class="card"><span class="n">05</span><b>محفظة سفر موحدة</b><small>حفظ التذاكر والحجوزات والعناوين ومعلومات التنقل في مكان واحد، مع إمكانية الوصول إليها دون إنترنت.</small></div></div>
+</section>
+
+<section id="different"><h2><span>04</span>ما الذي يميّز يمدي؟</h2>
+<p>بينما تركز كثير من تطبيقات السفر على تنظيم الحجوزات ومتابعتها بعد إتمامها، يبدأ يمدي من مرحلة التخطيط قبل الدفع؛ إذ يفحص ترابط الرحلة عبر وسائل النقل المختلفة، ويكشف المخاطر المحتملة، ويساعد المسافر على ترتيب حجوزاته واتخاذ قرارات أكثر ثقة.</p>
+</section>
+
+<section id="goal"><h2><span>05</span>الهدف</h2>
+<p class="state">تمكين المسافرين من التخطيط لرحلاتهم المستقلة بثقة أكبر، والتأكد من أن خططهم قابلة للتنفيذ قبل إنفاق أموالهم، بدلًا من اكتشاف المشكلات بعد الحجز والدفع.</p>
+</section>
+</main></div>
+</body></html>
