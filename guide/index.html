@@ -724,6 +724,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .brand .tg .theme:hover,.brand .tg .theme:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:4px;outline:none}
 .brand .tg .dot{color:var(--mut);font-size:13px}
 .topbar{display:none}
+
+/* phones: one column, fixed phone width (an auto column + 100% width collapsed it to a dot) */
+@media (max-width:760px){.pstage{grid-template-columns:1fr !important;justify-items:center}.phone{width:min(300px,82vw) !important}}
 </style>
 
 <div class="app" dir="rtl">
@@ -1633,7 +1636,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <div class="pact"><button type="button" class="kbtn gh sm" id="pback">رجوع</button><button type="button" class="kbtn gh sm" id="pre">من البداية</button></div>
       </div>
     </div>
-    <section class="block" id="sc-agent"><h2>اسأل يمدي</h2><div class="body"><p>مساعد داخل التطبيق يشرح نتيجة الفحص ويحل المشاكل ويضيف حجز من رسالة التأكيد، بأدوات المحرك وبعد موافقة المسافر.</p><p><a class="kbtn sm" href="https://claude.ai/artifact/H4QV2sCV4RcjfeM48JnLGa" target="_blank" rel="noopener" style="text-decoration:none">جرّب المساعد</a></p></div></section>
+    <section class="block" id="sc-agent"><h2>اسأل يمدي</h2><div class="body"><p>مساعد داخل التطبيق يشرح نتيجة الفحص ويحل المشاكل ويضيف حجز من رسالة التأكيد، بأدوات المحرك وبعد موافقة المسافر.</p><p><a class="kbtn sm" href="../app/" style="text-decoration:none">جرّب المساعد في التطبيق</a></p></div></section>
     <div class="pager"></div>
   </div>
 </div>
